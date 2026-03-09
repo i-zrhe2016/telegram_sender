@@ -1,0 +1,12 @@
+services:
+  telegram-api:
+    build:
+      context: .
+    container_name: telegram-sender-api
+    restart: unless-stopped
+    ports:
+      - "${API_PORT:-8080}:8080"
+    environment:
+      TG_BOT_TOKEN: "${TG_BOT_TOKEN:-}"
+      TG_CHAT_ID: "${TG_CHAT_ID:-}"
+      API_KEY: "${API_KEY:-}"
